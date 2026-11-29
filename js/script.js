@@ -17,13 +17,13 @@ const busca = document.querySelector("#busca");
 // escreva seu código aqui
 function render(filtro) {
   const resultado = cursos.filter(c =>
-    c.nome.tolowercase().includes(filtro.tolowercase())
+    c.nome.toLowerCase().includes(filtro.toLowerCase())
   );
-  if (resultado.lenght === 0) {
-    lista.innerhtml = "<li>Nada encontrado</li>";
+  if (resultado.length === 0) {
+    lista.innerHTML = "<li>Nada encontrado</li>";
   } else {
-    lista.innerhtml = resultado.map(c => `<li>${c.nome}</li>`).join("");
+    lista.innerHTML = resultado.map(c => `<li>${c.nome}</li>`).join("");
   }
 }
 render("");
-busca.addeventlistener("input", () => render(busca.value)); 
+busca.addEventListener("input", () => render(busca.value)); 
